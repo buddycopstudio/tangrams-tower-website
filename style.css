@@ -146,6 +146,72 @@ h1 {
 .button:focus-visible { outline: none; }
 .button:focus-visible::before { outline: 3px solid #fff; outline-offset: 4px; }
 
+/* ---------- Email signup ---------- */
+.signup { width: 100%; margin-top: clamp(1.75rem, 4vh, 2.5rem); }
+
+.signup h2 {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--marble-bright);
+  text-wrap: balance;
+}
+
+.signup p { margin-top: 0.375rem; text-wrap: balance; }
+
+.signup form {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem 1.125rem;
+  margin-top: 1.25rem;
+}
+
+.signup-field { position: relative; z-index: 0; width: 21rem; }
+
+.signup-field::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: skewX(-22deg);
+  background: rgb(4 8 12 / 0.85);
+  border: 2px solid #7f8c91;
+  transition: border-color 0.3s ease;
+}
+
+.signup-field:focus-within::before { border-color: #3cc8ff; outline: 2px solid #3cc8ff; }
+.signup-field.ml-error::before { border-color: #ff7a6b; }
+
+.signup input[type="email"] {
+  width: 100%;
+  height: 3rem;
+  padding: 0.25rem 1.75rem 0;
+  font: inherit;
+  color: var(--marble-bright);
+  background: none;
+  border: 0;
+  outline: none;
+}
+
+.signup input::placeholder { color: #aab4b7; opacity: 1; }
+
+/* Keeps the browser's autofill from painting a pale box over the slanted one */
+.signup input:autofill {
+  -webkit-text-fill-color: var(--marble-bright);
+  caret-color: var(--marble-bright);
+  transition: background-color 99999s;
+}
+
+.signup-button { font: inherit; line-height: 1.2; color: var(--ink); background: none; border: 0; cursor: pointer; }
+.signup-button::before { background: linear-gradient(100deg, #a978ff, #3cc8ff); border: 0; }
+.signup-button.loading { cursor: default; }
+
+.signup .signup-error { display: none; width: 100%; margin: 0; color: #ff9a8e; }
+.signup .ml-error ~ .signup-error { display: block; }
+.ml-server-error { width: 100%; color: #ff9a8e !important; font-size: 1.125rem !important; }
+
 .steam {
   margin-top: clamp(1.75rem, 4vh, 2.5rem);
   min-height: 3.75rem;
@@ -196,6 +262,8 @@ footer { padding: 1.25rem 2rem clamp(2.75rem, 5.5vh, 5rem); }
 
   .button[href]:hover { transform: scale(1.06); }
   .button[href]:hover::before { box-shadow: 0 0 24px var(--edge); }
+  .signup-button:enabled:hover { transform: scale(1.06); }
+  .signup-button:enabled:hover::before,
   .steam[href]:hover::before { box-shadow: -8px 0 28px rgb(150 95 255 / 0.6), 8px 0 28px rgb(60 200 255 / 0.6); }
 }
 
@@ -207,6 +275,8 @@ footer { padding: 1.25rem 2rem clamp(2.75rem, 5.5vh, 5rem); }
   .logo .logo-full { display: none; }
   .logo .logo-tower { display: block; width: 36%; margin-bottom: -0.5rem; }
   .logo .logo-words { display: block; }
+  .signup form { flex-direction: column; align-items: center; }
+  .signup-field, .signup-button { width: min(100%, 20.5rem); }
   .steam {
     width: min(100%, 22rem);
     flex-wrap: wrap;
@@ -223,5 +293,5 @@ footer { padding: 1.25rem 2rem clamp(2.75rem, 5.5vh, 5rem); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
-  .logo:hover, .studio:hover, .button[href]:hover { transform: none; }
+  .logo:hover, .studio:hover, .button[href]:hover, .signup-button:enabled:hover { transform: none; }
 }

@@ -38,6 +38,31 @@
     <h1>Building Tangram's Tower</h1>
     <p class="tagline">An action-adventure game inspired by games, films, books, &amp; worlds that sparked our imaginations</p>
 
+    <!-- MailerLite signup. The ml- and row- class names and the id are used by
+         MailerLite's script, so keep them. The wording is safe to edit. -->
+    <section id="mlb2-50045861" class="signup ml-subscribe-form ml-subscribe-form-50045861" aria-label="Email signup">
+      <div class="row-form">
+        <h2>Help Us Build the Tower</h2>
+        <p>Sign up for early playtests and news as the tower takes shape.</p>
+        <form class="ml-block-form" action="https://assets.mailerlite.com/jsonp/2873202/forms/207042512266725124/subscribe" data-code="" method="post" target="_blank">
+          <div class="signup-field ml-field-group ml-field-email ml-validate-email ml-validate-required">
+            <input type="email" name="fields[email]" aria-label="Email" aria-describedby="signup-error" placeholder="Email" autocomplete="email" required>
+          </div>
+          <input type="hidden" name="ml-submit" value="1">
+          <button type="submit" class="button signup-button primary"><span>Sign Me Up</span></button>
+          <button type="button" class="button signup-button loading" disabled style="display: none"><span>Signing up…</span></button>
+          <input type="hidden" name="anticsrf" value="true">
+          <p class="signup-error" id="signup-error">Enter a full email address, like name@example.com.</p>
+        </form>
+      </div>
+      <div aria-live="polite">
+        <div class="row-success" style="display: none">
+          <h2>Thank you!</h2>
+          <p>You're in! We'll email you when playtests open.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- STEAM: when the store page is live, replace the line below with
          <a class="button steam" href="YOUR STEAM LINK">
          and delete the "Coming soon" line. -->
@@ -59,5 +84,18 @@
   <footer>
     <img class="studio" src="images/buddy-cop-studio.webp" width="640" height="560" alt="Buddy Cop Studio" loading="lazy">
   </footer>
+
+  <!-- MailerLite: sends the signup and shows the thank-you message -->
+  <script>
+    function ml_webform_success_50045861() {
+      var $ = ml_jQuery || jQuery;
+      $('.ml-subscribe-form-50045861 .row-success').show();
+      $('.ml-subscribe-form-50045861 .row-form').hide();
+    }
+  </script>
+  <script src="https://groot.mailerlite.com/js/w/webforms.min.js?v6332a7a4d14b62ac7a934a2e54b967a2"></script>
+  <script>
+    fetch("https://assets.mailerlite.com/jsonp/2873202/forms/207042512266725124/takel")
+  </script>
 </body>
 </html>
